@@ -1,0 +1,26 @@
+body{
+    background: black;
+}
+
+.container-home {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+  color:aliceblue;
+}
+
+.card-home {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 20px;
+  transition: 0.3s;
+}
+
+.card-home:hover {
+  transform: scale(1.02);
+}
+a {
+  color: white;
+  text-decoration: none; /* tira o sublinhado */
+}
