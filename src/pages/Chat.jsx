@@ -5,7 +5,8 @@ export default function Chat() {
   const [mensagem, setMensagem] = useState("");
   const [chat, setChat] = useState([]);
 
-  // 🔥 FUNÇÃO PRINCIPAL (envia pra IA)
+  const API_KEY = "SUA_API_KEY_AQUI"; // ⚠️ coloca sua chave aqui
+
   const enviarMensagem = async () => {
     if (!mensagem.trim()) return;
 
@@ -14,17 +15,27 @@ export default function Chat() {
     setMensagem("");
 
     try {
-      const resposta = await fetch("http://localhost:5000/chat", {
+      const resposta = await fetch("https://api.openai.com/v1/chat/completions", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          Authorization: `Bearer ${API_KEY}`,
         },
-        body: JSON.stringify({ mensagem }),
+        body: JSON.stringify({
+          model: "gpt-4o-mini",
+          messages: [
+            { role: "system", content: "Você é um assistente útil." },
+            { role: "user", content: mensagem },
+          ],
+        }),
       });
 
       const data = await resposta.json();
 
-      const botMsg = { tipo: "bot", texto: data.resposta };
+      const botMsg = {
+        tipo: "bot",
+        texto: data.choices[0].message.content,
+      };
 
       setChat((prev) => [...prev, botMsg]);
     } catch (erro) {
